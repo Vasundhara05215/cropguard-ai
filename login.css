@@ -1,0 +1,279 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  background: #f5faf5;
+  color: #203128;
+}
+
+.login-container {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+
+/* ================= LEFT SIDE ================= */
+
+.welcome-section {
+  background: linear-gradient(135deg, #173c24, #248a3d);
+  color: white;
+  padding: 45px 8%;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 52px;
+  height: 52px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.brand h2 {
+  font-size: 24px;
+}
+
+.brand h2 span {
+  color: #bff5c8;
+}
+
+.brand p {
+  margin-top: 3px;
+  font-size: 12px;
+  color: #d1f0d6;
+}
+
+.welcome-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.welcome-icon {
+  font-size: 100px;
+  margin-bottom: 20px;
+}
+
+.welcome-content h1 {
+  font-size: 46px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.welcome-content > p {
+  color: #d6efda;
+  line-height: 1.7;
+  max-width: 500px;
+  font-size: 16px;
+}
+
+.benefits {
+  margin-top: 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.benefits div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.benefits i {
+  width: 35px;
+  height: 35px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ================= RIGHT SIDE ================= */
+
+.login-section {
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 500px;
+}
+
+.login-box > h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #718077;
+  margin-bottom: 30px;
+}
+
+
+/* ================= ROLE CARDS ================= */
+
+.role-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  background: white;
+  border: 1px solid #dce9df;
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.role-card:hover {
+  transform: translateY(-3px);
+  border-color: #248a3d;
+  box-shadow: 0 10px 25px rgba(36,138,61,0.12);
+}
+
+.role-icon {
+  width: 60px;
+  height: 60px;
+  min-width: 60px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.farmer-icon {
+  background: #e4f7e8;
+}
+
+.officer-icon {
+  background: #e8f0ff;
+}
+
+.role-content {
+  flex: 1;
+}
+
+.role-content h3 {
+  color: #24342a;
+  margin-bottom: 7px;
+  font-size: 17px;
+}
+
+.role-content p {
+  color: #748078;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.role-arrow {
+  color: #248a3d;
+}
+
+
+/* ================= LANGUAGE ================= */
+
+.language-login {
+  margin-top: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f3faf4;
+  padding: 13px 15px;
+  border-radius: 10px;
+}
+
+.language-login label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #435249;
+}
+
+.language-login select {
+  border: none;
+  background: white;
+  padding: 9px 12px;
+  border-radius: 7px;
+  color: #248a3d;
+  cursor: pointer;
+}
+
+.demo-note {
+  margin-top: 25px;
+  text-align: center;
+  color: #88938c;
+  font-size: 12px;
+}
+
+.demo-note i {
+  color: #248a3d;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 850px) {
+
+  .login-container {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-section {
+    min-height: 380px;
+    padding: 30px 25px;
+  }
+
+  .welcome-content h1 {
+    font-size: 35px;
+  }
+
+  .welcome-icon {
+    font-size: 70px;
+  }
+
+  .login-section {
+    padding: 50px 20px;
+  }
+}
+
+@media (max-width: 500px) {
+
+  .role-card {
+    padding: 15px;
+  }
+
+  .role-content p {
+    font-size: 12px;
+  }
+
+  .login-box > h2 {
+    font-size: 26px;
+  }
+}

@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>CropGuard AI | Smart Crop Protection</title>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header>
+    <nav class="navbar">
+
+      <div class="logo">
+        <div class="logo-icon">🌱</div>
+        <div>
+          <h2>CropGuard <span>AI</span></h2>
+          <p>Smart Crop Protection</p>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#scanner">Scan Crop</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+
+      <div class="nav-buttons">
+        <button class="language-btn" onclick="changeLanguage()">
+          <i class="fa-solid fa-language"></i> ಕನ್ನಡ
+        </button>
+
+        <button class="menu-btn" onclick="toggleMenu()">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+    </nav>
+  </header>
+
+
+  <!-- ================= HERO SECTION ================= -->
+  <section id="home" class="hero">
+
+    <div class="hero-content">
+      <div class="badge">
+        <i class="fa-solid fa-shield-heart"></i>
+        AI-Powered Crop Protection
+      </div>
+
+      <h1>
+        Detect Crop Diseases <br>
+        <span>Before They Spread.</span>
+      </h1>
+
+      <p>
+        Upload a photo of your crop or leaf and let CropGuard AI
+        help identify possible diseases and pest infestations early.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#scanner" class="primary-btn">
+          <i class="fa-solid fa-camera"></i>
+          Scan Your Crop
+        </a>
+
+        <a href="#features" class="secondary-btn">
+          Explore Features
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="stats">
+        <div>
+          <h3>AI</h3>
+          <p>Smart Detection</p>
+        </div>
+
+        <div>
+          <h3>24/7</h3>
+          <p>Crop Monitoring</p>
+        </div>
+
+        <div>
+          <h3>Fast</h3>
+          <p>Instant Results</p>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="hero-image">
+      <div class="image-circle"></div>
+
+      <div class="plant-card">
+        <div class="leaf-icon">🌿</div>
+        <h3>Crop Health</h3>
+
+        <div class="health-bar">
+          <div class="health-progress"></div>
+        </div>
+
+        <p>AI Monitoring Active</p>
+      </div>
+
+      <div class="floating-card disease-card">
+        <i class="fa-solid fa-microscope"></i>
+        <div>
+          <strong>AI Detection</strong>
+          <p>Analyzing crop health...</p>
+        </div>
+      </div>
+
+      <div class="floating-card shield-card">
+        <i class="fa-solid fa-shield-halved"></i>
+        <div>
+          <strong>Early Protection</strong>
+          <p>Prevent crop losses</p>
+        </div>
+      </div>
+
+      <div class="main-plant">
+        🌾
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ================= SCANNER SECTION ================= -->
+   <!-- ================= CROP DETAILS ================= -->
+<section id="cropDetails" class="crop-details-section">
+
+  <div class="section-title">
+    <span>CROP & FIELD INFORMATION</span>
+    <h2>Enter Your Crop Details</h2>
+    <p>Provide these details for more accurate disease and pest risk assessment.</p>
+  </div>
+
+  <div class="crop-form-container">
+
+    <div class="form-group">
+      <label>🌾 Crop Name</label>
+      <select id="cropName">
+        <option value="">Select Crop</option>
+        <option value="Rice">Rice</option>
+        <option value="Maize">Maize</option>
+        <option value="Tomato">Tomato</option>
+        <option value="Potato">Potato</option>
+        <option value="Cotton">Cotton</option>
+        <option value="Sugarcane">Sugarcane</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>🌱 Crop Growth Stage</label>
+      <select id="growthStage">
+        <option value="">Select Stage</option>
+        <option>Seedling</option>
+        <option>Vegetative</option>
+        <option>Flowering</option>
+        <option>Fruiting</option>
+        <option>Maturity</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>🧬 Crop Variety</label>
+      <input type="text" id="cropVariety" placeholder="Enter crop variety">
+    </div>
+
+    <div class="form-group">
+      <label>📍 Location</label>
+      <input type="text" id="location" placeholder="Enter village or district">
+    </div>
+
+    <div class="form-group">
+      <label>🌡️ Temperature (°C)</label>
+      <input type="number" id="temperature" placeholder="Example: 28">
+    </div>
+
+    <div class="form-group">
+      <label>💧 Humidity (%)</label>
+      <input type="number" id="humidity" placeholder="Example: 75">
+    </div>
+
+    <div class="form-group">
+      <label>🌧️ Recent Rainfall (mm)</label>
+      <input type="number" id="rainfall" placeholder="Example: 30">
+    </div>
+
+    <div class="form-group">
+      <label>🪤 Pest Trap Count</label>
+      <input type="number" id="pestCount" placeholder="Number of pests detected">
+    </div>
+
+    <div class="form-group">
+      <label>🟤 Soil Condition</label>
+      <select id="soilCondition">
+        <option value="">Select Soil Condition</option>
+        <option value="Dry">Dry</option>
+        <option value="Normal">Normal</option>
+        <option value="Wet">Wet</option>
+        <option value="Waterlogged">Waterlogged</option>
+      </select>
+    </div>
+
+  </div>
+
+  <div class="form-button-container">
+    <button class="risk-btn" onclick="calculateRisk()">
+      <i class="fa-solid fa-chart-line"></i>
+      Check Crop Risk
+    </button>
+  </div>
+
+  <div id="riskResult" class="risk-result hidden">
+    <h3>🌾 Crop Risk Assessment</h3>
+    <div id="riskBadge" class="risk-badge">Low Risk</div>
+    <p id="riskMessage"></p>
+    <button class="generate-report-btn" onclick="generateFinalReport()">
+  📄 Generate Final Smart Report
+</button>
+  </div>
+
+</section>
+  <section id="scanner" class="scanner-section">
+
+    <div class="section-title">
+      <span>SMART CROP SCANNER</span>
+      <h2>Upload Your Crop Image</h2>
+      <p>
+        Take a clear photo of the affected leaf or crop and upload it
+        for AI-based analysis.
+      </p>
+    </div>
+
+
+    <div class="scanner-container">
+
+      <!-- Upload Box -->
+      <div class="upload-card">
+
+        <div class="upload-icon">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+        </div>
+
+        <h3>Upload Crop Image</h3>
+
+        <p>
+          Upload a clear image of the crop leaf showing
+          symptoms or pest damage.
+        </p>
+
+        <input type="file"
+               id="imageInput"
+               accept="image/*"
+               hidden>
+
+        <button class="upload-btn" onclick="document.getElementById('imageInput').click()">
+          <i class="fa-solid fa-image"></i>
+          Choose Image
+        </button>
+
+        <p class="small-text">
+          JPG, JPEG or PNG • Maximum 10MB
+        </p>
+
+      </div>
+
+
+      <!-- Preview Box -->
+      <div class="preview-card">
+
+        <h3>
+          <i class="fa-solid fa-eye"></i>
+          Image Preview
+        </h3>
+
+        <div id="imagePreview" class="preview-area">
+
+          <div class="preview-placeholder">
+            <i class="fa-solid fa-leaf"></i>
+            <p>Your uploaded crop image will appear here</p>
+          </div>
+
+        </div>
+
+        <button id="analyzeBtn"
+                class="analyze-btn"
+                onclick="analyzeCrop()"
+                disabled>
+
+          <i class="fa-solid fa-brain"></i>
+          Analyze with AI
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= RESULT SECTION ================= -->
+  <section id="resultSection" class="result-section hidden">
+
+    <div class="section-title">
+      <span>AI ANALYSIS RESULT</span>
+      <h2>Crop Health Report</h2>
+    </div>
+
+
+    <div class="result-container">
+
+      <div class="result-card">
+
+        <div class="result-header">
+          <div class="result-icon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+
+          <div>
+            <h3 id="diseaseName">Analyzing...</h3>
+            <p>AI Detection Result</p>
+          </div>
+        </div>
+
+
+        <div class="confidence-box">
+          <div class="confidence-title">
+            <span>Detection Confidence</span>
+            <strong id="confidenceScore">0%</strong>
+          </div>
+
+          <div class="progress-bar">
+            <div id="confidenceProgress" class="progress"></div>
+          </div>
+        </div>
+
+
+        <div class="severity">
+          <span>Severity Level</span>
+
+          <div id="severityBadge" class="severity-badge medium">
+            Medium
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- Suggestions -->
+      <div class="suggestion-card">
+
+        <h3>
+          <i class="fa-solid fa-lightbulb"></i>
+          Recommended Management
+        </h3>
+
+        <ul id="suggestionList">
+          <li>Inspect the affected crop regularly.</li>
+          <li>Remove severely infected leaves.</li>
+          <li>Use suitable management practices.</li>
+          <li>Consult an agricultural expert if needed.</li>
+        </ul>
+
+      </div>
+
+    </div>
+
+  </section>
+  <!-- ================= FINAL SMART REPORT ================= -->
+<section id="finalReport" class="final-report-section hidden">
+
+  <div class="section-title">
+    <span>COMBINED SMART ANALYSIS</span>
+    <h2>Final Crop Health Report</h2>
+    <p>AI image analysis combined with crop, weather and pest risk data.</p>
+  </div>
+
+  <div class="final-report-container">
+
+    <!-- Overall Status -->
+    <div class="overall-status-card">
+      <h3>🌾 Overall Crop Status</h3>
+
+      <div id="overallRiskBadge" class="overall-risk-badge">
+        ANALYZING
+      </div>
+
+      <p id="overallRiskMessage">
+        Complete the crop assessment and image analysis to generate the final report.
+      </p>
+    </div>
+
+    <!-- Analysis Summary -->
+    <div class="report-summary-card">
+      <h3>📊 Analysis Summary</h3>
+
+      <div class="summary-row">
+        <span>🌾 Crop</span>
+        <strong id="reportCrop">-</strong>
+      </div>
+
+      <div class="summary-row">
+        <span>🦠 Possible Detection</span>
+        <strong id="reportDisease">-</strong>
+      </div>
+
+      <div class="summary-row">
+        <span>📈 AI Confidence</span>
+        <strong id="reportConfidence">-</strong>
+      </div>
+
+      <div class="summary-row">
+        <span>🪤 Pest Trap Count</span>
+        <strong id="reportPestCount">-</strong>
+      </div>
+
+      <div class="summary-row">
+        <span>🌡️ Temperature</span>
+        <strong id="reportTemperature">-</strong>
+      </div>
+
+      <div class="summary-row">
+        <span>💧 Humidity</span>
+        <strong id="reportHumidity">-</strong>
+      </div>
+    </div>
+
+    <!-- Risk Factors -->
+    <div class="report-risk-card">
+      <h3>⚠️ Key Risk Factors</h3>
+      <ul id="riskFactorsList">
+        <li>Complete the assessment to view risk factors.</li>
+      </ul>
+    </div>
+
+    <!-- Management -->
+    <div class="report-management-card">
+      <h3>💡 Smart Management Plan</h3>
+      <ul id="finalManagementList">
+        <li>Complete the analysis to receive recommendations.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="final-report-button-container">
+    <button class="final-report-btn" onclick="generateFinalReport()">
+      <i class="fa-solid fa-file-lines"></i>
+      Generate Final Smart Report
+    </button>
+  </div>
+
+</section>
+
+
+  <!-- ================= FEATURES ================= -->
+  <section id="features" class="features-section">
+
+    <div class="section-title">
+      <span>WHY CROPGUARD AI?</span>
+      <h2>Smart Technology for Farmers</h2>
+    </div>
+
+
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon green">
+          <i class="fa-solid fa-camera"></i>
+        </div>
+
+        <h3>Image-Based Detection</h3>
+
+        <p>
+          Upload crop images and identify possible diseases
+          using AI technology.
+        </p>
+      </div>
+
+
+      <div class="feature-card">
+        <div class="feature-icon red">
+          <i class="fa-solid fa-bug"></i>
+        </div>
+
+        <h3>Pest Detection</h3>
+
+        <p>
+          Detect signs of pest infestations and receive
+          early warning information.
+        </p>
+      </div>
+
+
+      <div class="feature-card">
+        <div class="feature-icon yellow">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+
+        <h3>Severity Analysis</h3>
+
+        <p>
+          Understand whether the crop condition is low,
+          medium or high risk.
+        </p>
+      </div>
+
+
+      <div class="feature-card">
+        <div class="feature-icon blue">
+          <i class="fa-solid fa-lightbulb"></i>
+        </div>
+
+        <h3>Smart Suggestions</h3>
+
+        <p>
+          Get recommended preventive and management
+          actions for your crop.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="how-section">
+
+    <div class="section-title">
+      <span>SIMPLE PROCESS</span>
+      <h2>How CropGuard AI Works</h2>
+    </div>
+
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-number">1</div>
+
+        <div class="step-icon">
+          <i class="fa-solid fa-camera"></i>
+        </div>
+
+        <h3>Capture</h3>
+        <p>Take a clear photo of the affected crop or leaf.</p>
+      </div>
+
+
+      <div class="step-line"></div>
+
+
+      <div class="step">
+        <div class="step-number">2</div>
+
+        <div class="step-icon">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+        </div>
+
+        <h3>Upload</h3>
+        <p>Upload the crop image securely to CropGuard AI.</p>
+      </div>
+
+
+      <div class="step-line"></div>
+
+
+      <div class="step">
+        <div class="step-number">3</div>
+
+        <div class="step-icon">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+
+        <h3>Analyze</h3>
+        <p>Our AI analyzes possible disease and pest symptoms.</p>
+      </div>
+
+
+      <div class="step-line"></div>
+
+
+      <div class="step">
+        <div class="step-number">4</div>
+
+        <div class="step-icon">
+          <i class="fa-solid fa-shield-heart"></i>
+        </div>
+
+        <h3>Protect</h3>
+        <p>Get recommendations and take early action.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="about-section">
+
+    <div class="about-content">
+
+      <div class="about-icon">
+        🌱
+      </div>
+
+      <div>
+        <span>ABOUT THE PROJECT</span>
+
+        <h2>
+          Protecting Crops Through
+          <span>Early Detection</span>
+        </h2>
+
+        <p>
+          CropGuard AI is a smart agriculture solution designed
+          to help farmers detect crop diseases and pest infestations
+          at an early stage.
+        </p>
+
+        <p>
+          By combining artificial intelligence, image analysis and
+          smart management recommendations, the system aims to reduce
+          crop losses and support better farming decisions.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+
+    <div class="footer-logo">
+      🌱 <strong>CropGuard AI</strong>
+    </div>
+
+    <p>
+      Early Detection • Smart Management • Better Crops
+    </p>
+
+    <p class="copyright">
+      © 2026 HakOrbit | Hackathon Project
+    </p>
+
+  </footer>
+
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>

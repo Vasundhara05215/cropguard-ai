@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>CropGuard AI | Login</title>
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+  <div class="login-container">
+
+    <!-- Left Section -->
+    <div class="welcome-section">
+
+      <div class="brand">
+        <div class="brand-icon">🌱</div>
+        <div>
+          <h2>CropGuard <span>AI</span></h2>
+          <p>Smart Crop Protection</p>
+        </div>
+      </div>
+
+      <div class="welcome-content">
+        <div class="welcome-icon">🌾</div>
+
+        <h1>Protect Your Crops<br>With Smart Technology</h1>
+
+        <p>
+          Detect crop diseases and pest infestations early using
+          AI-powered image analysis and risk forecasting.
+        </p>
+
+        <div class="benefits">
+          <div>
+            <i class="fa-solid fa-camera"></i>
+            AI Crop Detection
+          </div>
+
+          <div>
+            <i class="fa-solid fa-cloud-sun"></i>
+            Weather Risk Analysis
+          </div>
+
+          <div>
+            <i class="fa-solid fa-shield-heart"></i>
+            Smart Management
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- Right Section -->
+    <div class="login-section">
+
+      <div class="login-box">
+
+        <h2>Welcome to CropGuard AI</h2>
+        <p class="subtitle">
+          Select your role to continue
+        </p>
+
+
+        <!-- Farmer -->
+        <button class="role-card farmer-role"
+                onclick="selectRole('farmer')">
+
+          <div class="role-icon farmer-icon">
+            👨‍🌾
+          </div>
+
+          <div class="role-content">
+            <h3>Farmer</h3>
+            <p>
+              Scan your crops, check disease risk and get
+              management recommendations.
+            </p>
+          </div>
+
+          <i class="fa-solid fa-arrow-right role-arrow"></i>
+
+        </button>
+
+
+        <!-- Officer -->
+        <button class="role-card officer-role"
+                onclick="selectRole('officer')">
+
+          <div class="role-icon officer-icon">
+            🧑‍🌾
+          </div>
+
+          <div class="role-content">
+            <h3>Extension Worker / Officer</h3>
+            <p>
+              Monitor crop reports, high-risk cases and
+              support farmers.
+            </p>
+          </div>
+
+          <i class="fa-solid fa-arrow-right role-arrow"></i>
+
+        </button>
+
+
+        <div class="language-login">
+
+          <label for="loginLanguage">
+            <i class="fa-solid fa-language"></i>
+            Language
+          </label>
+
+          <select id="loginLanguage" onchange="changeLoginLanguage()">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ</option>
+          </select>
+
+        </div>
+
+
+        <p class="demo-note">
+          <i class="fa-solid fa-circle-info"></i>
+          Prototype version — no password required.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="login.js"></script>
+
+</body>
+</html>
